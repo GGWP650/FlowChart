@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактор блок-схем</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="Flow.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <!-- Панель инструментов -->
+        <div class="toolbar">
+            <div class="toolbar-section">
+                <h3>Элементы</h3>
+                <button class="tool-btn" data-element="block" title="Блок">
+                    <span class="icon">▭</span> Блок
+                </button>
+                <button class="tool-btn" data-element="condition" title="Условие">
+                    <span class="icon">◇</span> Условие
+                </button>
+                <button class="tool-btn" data-element="start-end" title="Начало/Конец">
+                    <span class="icon">⬭</span> Начало/Конец
+                </button>
+                <button class="tool-btn" data-element="process" title="Процесс">
+                    <span class="icon">▬</span> Процесс
+                </button>
+                <button class="tool-btn" data-element="io" title="Ввод/Вывод">
+                    <span class="icon">▶</span> Ввод/Вывод
+                </button>
+                <button class="tool-btn" data-element="loop" title="Цикл FOR">
+                    <span class="icon">⟲</span> Цикл FOR
+                </button>
+                <button class="tool-btn" data-element="reference" title="Ссылка">
+                    <span class="icon">⊗</span> Ссылка
+                </button>
+            </div>
+
+            <div class="toolbar-section">
+                <h3>Файл</h3>
+                <button class="tool-btn" id="save-json-btn" title="Сохранить JSON">
+                    💾 Сохранить JSON
+                </button>
+                <button class="tool-btn" id="load-json-btn" title="Загрузить JSON">
+                    📂 Загрузить JSON
+                </button>
+                <button class="tool-btn" id="save-png-btn" title="Сохранить PNG">
+                    🖼️ Сохранить PNG
+                </button>
+                <button class="tool-btn" id="clear-btn" title="Очистить">
+                    🗑️ Очистить
+                </button>
+            </div>
+
+            <div class="toolbar-section">
+                <h3>Холст</h3>
+                <div class="canvas-settings"></div>
+            </div>
+
+            <div class="toolbar-section">
+                <h3>Редактирование</h3>
+                <div class="text-controls" id="text-controls" style="display: none;">
+                    <button class="text-btn" id="increase-text-btn" title="Увеличить текст">
+                        A+
+                    </button>
+                    <button class="text-btn" id="decrease-text-btn" title="Уменьшить текст">
+                        A-
+                    </button>
+                </div>
+                <p id="selected-info" class="info-text">Выберите элемент для редактирования</p>
+            </div>
+        </div>
+
+        <!-- Основное рабочее пространство -->
+        <div class="workspace">
+            <canvas id="canvas"></canvas>
+            <input type="file" id="json-file-input" accept=".json" style="display: none;">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
